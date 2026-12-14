@@ -128,8 +128,8 @@ export default function Packages() {
             className="mt-6 grid animate-fade-up gap-6 lg:grid-cols-12"
           >
             {/* visual */}
-            <div className="relative lg:col-span-5">
-              <div className="group relative h-72 overflow-hidden rounded-2xl border border-gold-500/30 sm:h-96 lg:h-full lg:min-h-[520px]">
+            <div className="relative flex flex-col lg:col-span-5">
+              <div className="group relative h-72 overflow-hidden rounded-2xl border border-gold-500/30 sm:h-96 lg:min-h-[420px] lg:flex-1">
                 <img
                   src={pkg.image}
                   alt={`${pkg.name} wedding package at Kethumathiya`}
