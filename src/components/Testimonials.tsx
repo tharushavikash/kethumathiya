@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Quote, Star } from "lucide-react";
 import { useSite } from "@/store/SiteContext";
+import { defaultContent } from "@/data/site";
 import { Eyebrow, Reveal } from "@/components/ui";
 import { cn } from "@/utils/cn";
 
@@ -55,12 +56,14 @@ export default function Testimonials() {
                     <Star key={s} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <span className="text-[12.5px] text-cream/55">Trusted by families across Gampaha district</span>
+                <span className="text-[12.5px] font-medium text-cream/70">
+                  {content.testimonials.rating ?? defaultContent.testimonials.rating}
+                </span>
               </div>
             </Reveal>
 
             <Reveal delay={200}>
-              <div className="mt-8 flex items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setI((p) => (p - 1 + items.length) % items.length)}
@@ -91,6 +94,18 @@ export default function Testimonials() {
                     />
                   ))}
                 </div>
+              </div>
+              <div className="mt-6">
+                <a
+                  href={content.testimonials.reviewUrl ?? defaultContent.testimonials.reviewUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold-500/45 bg-gold-500/12 px-5 py-2.5 text-[12px] font-bold tracking-wide text-gold-300 uppercase transition-all duration-300 hover:bg-gold-500 hover:text-ink-950"
+                >
+                  <Star className="h-3.5 w-3.5 fill-current" />
+                  Write a Google Review
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
             </Reveal>
           </div>

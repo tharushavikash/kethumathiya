@@ -68,7 +68,7 @@ export type SiteContent = {
   pkgs: Pkg[];
   gallery: { eyebrow: string; title: string; lead: string };
   galleryItems: GalleryItem[];
-  testimonials: { eyebrow: string; title: string; items: Testimonial[] };
+  testimonials: { eyebrow: string; title: string; reviewUrl?: string; rating?: string; items: Testimonial[] };
   booking: { eyebrow: string; title: string; lead: string; eventTypes: string[]; success: string };
   contact: {
     addressLabel: string;
@@ -298,29 +298,46 @@ export const defaultContent: SiteContent = {
   ],
 
   testimonials: {
-    eyebrow: "Guest Words",
-    title: "Families who trusted us with the day",
+    eyebrow: "Google Reviews",
+    title: "Rated 4.8 on Google by our guests",
+    rating: "4.8 · 204 Google Reviews",
+    reviewUrl:
+      "https://www.google.com/maps/place/Kethumathiya+Banquet+hall,+Pub+%26+Restaurant/@7.1093068,80.0305098,17z/data=!4m11!3m10!1s0x3ae2fd6522c772c3:0xe4c3748406b988e4!5m2!4m1!1i2!8m2!3d7.1093068!4d80.0330847!9m1!1b1!16s%2Fg%2F11gxx7jwz8?entry=ttu",
     items: [
       {
         id: "t1",
         quote:
-          "We planned everything in two visits. The poruwa décor was exactly what my mother described, the yellow rice ran out only after every guest had eaten twice, and the suite upstairs meant our Kandyan relatives didn't have to drive home at night.",
-        name: "Sachini & Ruwan",
-        event: "Wedding · March",
+          "We had my younger sister's wedding at Kethumathiya Hotel, and honestly, we couldn't have asked for a better experience. The decorations were beautiful, the food was excellent, and the entire staff was friendly, helpful and professional.",
+        name: "Terra Vista",
+        event: "Wedding · 5.0 ★ Google Review",
       },
       {
         id: "t2",
         quote:
-          "Seventy guests for my father's 70th, buffet plus a small stage for speeches. Their team handled the lighting and the MC so my siblings could actually sit down and enjoy it. The devilled chicken disappeared in eleven minutes.",
-        name: "Jayawardena Family",
-        event: "Birthday celebration",
+          "We celebrated our friend Deshan's Homecoming at Kethumathiya Hotel, and honestly, it was one of the best experiences we have ever had. The hall arrangement, amazing decorations, beautiful atmosphere, and the food were simply unforgettable.",
+        name: "Maneth Pahan",
+        event: "Homecoming · 5.0 ★ Google Review",
       },
       {
         id: "t3",
         quote:
-          "We use the pub end most Fridays after work from Gampaha. Cold beer, good devilled bites, easy parking off Bemmulla Road, and nobody rushes your table. It's the only proper lounge in Yakkala.",
-        name: "Dinesh Perera",
-        event: "Regular guest · Pub & Lounge",
+          "Everything was perfectly organized, the food was delicious, and the service was excellent. A special mention goes to Mr. Sameera, who personally checked on us throughout the event and made sure we were comfortable.",
+        name: "Jayantha Thilakarathna",
+        event: "Function · 5.0 ★ Google Review",
+      },
+      {
+        id: "t4",
+        quote:
+          "The hotel offers excellent service, delicious food, a clean and comfortable environment, and a beautiful atmosphere. The staff are very friendly, helpful, and welcoming. Highly recommended!",
+        name: "Maduranga Prasad",
+        event: "Guest · 5.0 ★ Google Review",
+      },
+      {
+        id: "t5",
+        quote:
+          "The garden setup was truly beautiful, and the dinner arrangement in the garden was absolutely amazing. Everything was perfectly planned and beautifully organized, creating a lovely atmosphere that made the evening extra special.",
+        name: "Book Pdf",
+        event: "Garden Dinner · 5.0 ★ Google Review",
       },
     ],
   },

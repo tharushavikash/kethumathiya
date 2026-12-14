@@ -499,6 +499,17 @@ export default function AdminPanel({ open, onClose }: { open: boolean; onClose: 
                     onChange={(v) => patch("testimonials.eyebrow", v)}
                   />
                   <Field label="Title" value={content.testimonials.title} onChange={(v) => patch("testimonials.title", v)} />
+                  <Field
+                    label="Rating summary"
+                    value={content.testimonials.rating ?? ""}
+                    onChange={(v) => patch("testimonials.rating", v)}
+                    placeholder="4.8 · 204 Google Reviews"
+                  />
+                  <Field
+                    label="Google Review URL"
+                    value={content.testimonials.reviewUrl ?? ""}
+                    onChange={(v) => patch("testimonials.reviewUrl", v)}
+                  />
                 </Grid>
                 <div className="space-y-3">
                   {content.testimonials.items.map((t, i) => (
